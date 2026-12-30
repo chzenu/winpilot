@@ -44,7 +44,19 @@
 
 ## Ekran görüntüleri
 
-Yeni arayüzün ekran görüntüleri, kişisel bilgi içermeyen bir demo ortamında hazırlanıp `docs/screenshots/` klasörüne eklenecektir. Görsel ekleme kuralları için [`docs/screenshots/README.md`](docs/screenshots/README.md) dosyasına bakın.
+> Görsellerdeki tüm sistem değerleri **demo verileridir**; gerçek bilgisayar adı, kullanıcı adı veya donanım bilgisi içermez.
+
+| Genel Bakış | Tek Tık Optimizasyon |
+| --- | --- |
+| ![Genel Bakış](docs/screenshots/dashboard.png) | ![Tek Tık Optimizasyon](docs/screenshots/optimize.png) |
+| **Arka Plan** | **Başlangıç** |
+| ![Arka Plan](docs/screenshots/background.png) | ![Başlangıç](docs/screenshots/startup.png) |
+| **Servisler** | **Oyun Modu** |
+| ![Servisler](docs/screenshots/services.png) | ![Oyun Modu](docs/screenshots/gaming.png) |
+| **İnce Ayarlar** | **Geri Yükleme** |
+| ![İnce Ayarlar](docs/screenshots/tweaks.png) | ![Geri Yükleme](docs/screenshots/restore.png) |
+
+Görsel ekleme kuralları için [`docs/screenshots/README.md`](docs/screenshots/README.md) dosyasına bakın.
 
 ## Modüller
 
