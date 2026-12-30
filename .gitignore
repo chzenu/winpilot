@@ -1,0 +1,26 @@
+node_modules/
+dist/
+dist-ssr/
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# Editörler
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Günlükler ve yerel dosyalar
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example

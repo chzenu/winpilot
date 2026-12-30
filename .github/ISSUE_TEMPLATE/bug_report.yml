@@ -1,0 +1,81 @@
+name: Hata bildirimi
+description: WinPilot'ta karşılaştığınız bir hatayı bildirin.
+title: "[Hata]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Hata bildirimi için teşekkürler. Lütfen yalnızca bu forma ait bilgileri paylaşın; ekran görüntülerinde kişisel verileri gizleyin.
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows sürümü
+      description: "`winver` çıktısındaki sürüm ve derleme numarası (örn. Windows 11 Pro 24H2, 26100.xxxx)."
+      placeholder: "Windows 11 Pro 24H2 · 26100.4061"
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: WinPilot sürümü
+      description: Kenar çubuğunun altında veya Ayarlar > Uygulamalar bölümünde yazar.
+      placeholder: "v0.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: İlgili modül
+      options:
+        - Genel Bakış / Canlı izleme
+        - Tek Tık Optimizasyon
+        - Arka Plan
+        - Başlangıç
+        - Servisler
+        - Oyun Modu
+        - İnce Ayarlar
+        - Geri Yükleme ve Yedekleme
+        - Kurulum / Güncelleme
+        - Diğer
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Yeniden üretme adımları
+      placeholder: |
+        1. Uygulamayı açın
+        2. ... sayfasına gidin
+        3. ... düğmesine tıklayın
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Beklenen davranış
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Gerçekleşen davranış
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Hata mesajı, ekran görüntüsü veya ek bilgiler
+      description: "Varsa hata mesajının tam metnini ve `npm run tauri info` çıktısını ekleyin."
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Kontrol listesi
+      options:
+        - label: Bu hatanın daha önce bildirilmediğini kontrol ettim.
+          required: true
+        - label: WinPilot'u yönetici olarak çalıştırmayı denedim (gerekiyorsa).
+          required: false

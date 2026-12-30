@@ -1,0 +1,52 @@
+name: Özellik önerisi
+description: WinPilot için yeni bir özellik veya iyileştirme önerin.
+title: "[Öneri]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Öneriniz için teşekkürler. Lütfen önerinin güvenlik ilkeleriyle uyumlu olduğundan emin olun: Defender, güvenlik duvarı, Windows Update veya kritik servisleri kapatmak kapsam dışıdır.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Çözmek istediğiniz problem
+      description: Hangi durumda zorlanıyorsunuz?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Önerilen çözüm
+      description: Nasıl bir davranış veya arayüz bekliyorsunuz?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Düşündüğünüz alternatifler
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: İlgili alan
+      options:
+        - Arayüz / Tasarım
+        - Performans izleme
+        - Optimizasyon / İnce ayarlar
+        - Süreç ve başlangıç yönetimi
+        - Servis yönetimi
+        - Oyun Modu
+        - Yedekleme ve geri alma
+        - Dokümantasyon / Geliştirici deneyimi
+        - Diğer
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Kontrol listesi
+      options:
+        - label: Önerinin güvenlik ilkeleriyle çelişmediğini okudum ve onaylıyorum.
+          required: true

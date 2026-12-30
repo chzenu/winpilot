@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "WinPilot ana penceresi için varsayılan yetkiler. Yalnızca çekirdek pencere olayları; ek dosya sistemi veya kabuk izni verilmez.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

@@ -1,0 +1,54 @@
+[package]
+name = "winpilot"
+version = "0.2.0"
+description = "WinPilot – Windows optimization and system management"
+authors = ["WinPilot Contributors"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "winpilot_lib"
+# Masaüstü uygulaması olduğundan yalnızca rlib yeterlidir. `cdylib`/`staticlib`
+# yalnızca mobil hedefler içindir; Windows GNU hedefinde cdylib bağlama sırasında
+# PE dışa aktarım sınırına (65.535 sembol) takılır.
+crate-type = ["rlib"]
+
+[features]
+# Üretim derlemesi bu özelliği etkinleştirir: arayüz ikili dosyaya gömülür ve
+# `devUrl` yerine `frontendDist` kullanılır. `tauri build` bunu otomatik açar;
+# elle derlerken `cargo build --release --features custom-protocol` kullanın.
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.40"
+tauri = { version = "2", features = [] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+windows-sys = { version = "0.101", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Performance",
+  "Win32_System_Power",
+  "Win32_System_Registry",
+  "Win32_System_Services",
+  "Win32_System_Threading",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

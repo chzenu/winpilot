@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Windows kurulum paketi
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Tauri derlemesi ve GitHub sürümü
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "WinPilot v__VERSION__"
+          releaseBody: |
+            ## WinPilot v__VERSION__
+
+            Windows 10/11 (x64) için kurulum paketi aşağıdaki dosyadır:
+
+            - `WinPilot___VERSION___x64-setup.exe` (NSIS)
+
+            ### Öne çıkanlar
+            - Canlı CPU, bellek, GPU ve disk izleme
+            - Arka plan ve başlangıç yöneticisi
+            - Koruma altındaki güvenlik/çekirdek servisleriyle servis yöneticisi
+            - Tek tıkla geri alınabilir optimizasyon ve ince ayarlar
+            - Oyun Modu, güç planı yönetimi, SQLite geçmiş ve JSON yedekleme
+
+            Ayrıntılı değişiklikler için `CHANGELOG.md` dosyasına bakın.
+          releaseDraft: true
+          prerelease: false
+          args: --bundles nsis

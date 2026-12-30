@@ -1,0 +1,8 @@
+# Yalnızca x86_64-pc-windows-gnu hedefi için geçerlidir (MSVC hedefini etkilemez).
+#
+# Rust'ın GNU araç zinciri, sistemdeki MinGW `ld` yerine kendi `rust-lld`
+# bağlayıcısını kullanır. Bazı MinGW sürümleri (örn. Strawberry Perl ile gelen
+# eski binutils) Rust 1.101+ çıktısını bağlarken çalışma anında çöken ikililer
+# üretir; rust-lld bu sorunu yaşamaz.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"
